@@ -1,95 +1,57 @@
-# Smart Agriculture knn model
+<div align="center">
+  <img src="./assets/banner.svg" width="100%" alt="Smart Agriculture Crop Recommendation Model" />
+</div>
 
-## Overview
-The Smart Agriculture knn model is an application designed to provide farmers with personalized advice on crop management, pest control, and irrigation scheduling. By leveraging machine learning models, the system analyzes various environmental and soil parameters to recommend the most suitable crops for cultivation.
+---
 
-## Dataset
-The dataset used for this project is sourced from Kaggle: [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset).
+## 1. Project Introduction
 
-### Features
-- **N (Nitrogen)**: Nitrogen content in the soil
-- **P (Phosphorus)**: Phosphorus content in the soil
-- **K (Potassium)**: Potassium content in the soil
-- **temperature**: Temperature in degree Celsius
-- **humidity**: Relative humidity in %
-- **ph**: pH value of the soil
-- **rainfall**: Rainfall in mm
+A machine learning crop recommendation system and lightweight **Flask** web application that analyzes seven soil and climate parameters (**N, P, K, temperature, humidity, soil pH, and rainfall**) to recommend the most suitable crop for cultivation using the Kaggle [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset).
 
-### Target
-- **label**: Type of crop to be grown
+## 2. Technology Stack
 
-## Installation
+- **Machine Learning**: Python, Scikit-learn (KNN classifier), Pandas, NumPy, Matplotlib, Joblib
+- **Web Serving**: Flask (`app.py`), HTML/CSS (`templates/index.html`, `static/styles.css`)
 
-### Prerequisites
-- [Anaconda](https://www.anaconda.com/products/individual#download-section): A distribution of Python and R for scientific computing and data science.
+## 3. Repository Structure
 
-### Steps
+```text
+knn_smart_agriculture_model/
+├── assets/
+│   └── banner.svg                        # Repository header graphic
+├── static/
+│   └── styles.css                        # Frontend stylesheet
+├── templates/
+│   └── index.html                        # Crop recommendation input UI
+├── app.py                                # Flask prediction server (/ and /predict)
+├── Crop_recommendation.csv               # Training dataset (7 features + crop label)
+├── knn_Smart_Agriculture_model.ipynb     # Primary KNN exploration & training notebook
+├── knn-model.ipynb                       # Additional experimentation notebook
+├── smart-agriculture.joblib              # Pre-trained model loaded by app.py
+├── requirements.txt                      # Python dependencies
+└── .gitignore
+```
 
-1. **Install Anaconda**
+## 4. Installation & Execution
 
-    Download and install Anaconda from the [official website](https://www.anaconda.com/products/individual#download-section) based on your operating system.
+```bash
+git clone https://github.com/cerine-guerra/knn_smart_agriculture_model.git
+cd knn_smart_agriculture_model
 
-2. **Clone the Repository**
+python -m venv .venv
+pip install -r requirements.txt
+python app.py
+```
 
-    ```bash
-    git clone https://github.com/your-username/smart-agriculture-knn-model.git
-    cd smart-agriculture-advisory-system
-    ```
+Open `http://127.0.0.1:5000` in your browser, or send a JSON prediction request:
 
-3. **Create a Conda Environment**
+```bash
+curl -X POST http://127.0.0.1:5000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"N": 90, "K": 43, "P": 42, "temperature": 20.8, "humidity": 82.0, "ph": 6.5, "rainfall": 202.9}'
+```
 
-    ```bash
-    conda create --name smart-agriculture python=3.8
-    conda activate smart-agriculture
-    ```
+## 5. Known Limitations & Future Improvements
 
-4. **Install Required Libraries**
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-5. **Install Jupyter Notebook**
-
-    ```bash
-    conda install -c conda-forge notebook
-    ```
-
-## Usage
-
-1. **Run Jupyter Notebook**
-
-    ```bash
-    jupyter notebook
-    ```
-
-2. **Open the Notebook**
-
-    In the Jupyter Notebook interface, open `notebooks/Smart_Agriculture_knn_model.ipynb` to explore the analysis, model training, and predictions.
-
-## Project Structure
-
-- `data/`: Contains the dataset used for training and testing.
-- `notebooks/`: Jupyter notebooks for data analysis and model building.
-- `models/`: Saved machine learning models.
-- `scripts/`: Python scripts for data processing and model training.
-- `requirements.txt`: List of required Python libraries.
-
-## Model Details
-
-### Model Selection
-Several machine learning models were evaluated for this multi-class classification problem. The final model chosen for deployment is a Random Forest classifier due to its high accuracy and robustness.
-
-### Model Training
-The model was trained using the following steps:
-
-1. **Data Preprocessing**: Handling missing values, scaling features, and encoding categorical variables.
-2. **Feature Selection**: Identifying the most important features contributing to the prediction.
-3. **Model Training**: Training the Random Forest classifier with hyperparameter tuning using GridSearchCV.
-
-### Model Evaluation
-The model's performance was evaluated using accuracy, precision, recall, and F1-score. Cross-validation was also performed to ensure the model's robustness.
-
-## Contributing
-
-Contributions are welcome! Please fork the repository and submit a pull request for any enhancements or bug fixes.
+- `app.py` expects features in `[N, K, P, temperature, humidity, ph, rainfall]` order to match the serialized `smart-agriculture.joblib` artifact.
+- Future iterations can consolidate the duplicate notebooks/artifacts into a single reproducible scikit-learn `Pipeline` with automated input validation.
